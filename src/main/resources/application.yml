@@ -1,0 +1,27 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: api-gateway
+  main:
+    web-application-type: reactive
+  # lee configuración remota (tu config-server ya está arriba)
+  config:
+    import: optional:configserver:http://localhost:8888
+
+# Fallback local por si el config-server no está disponible
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info"
+
+# Las rutas y el discovery locator los definimos en el config-repo:
+# En zillowmini-config-repo/api-gateway.yml ya pusimos:
+# spring.cloud.gateway.discovery.locator.enabled=true
